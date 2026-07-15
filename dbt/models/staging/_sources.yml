@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: silver
+    description: "Cleaned tables written by the PySpark silver layer via JDBC."
+    schema: silver
+    tables:
+      - name: orders
+        description: "Deduplicated, type-cast orders."
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null

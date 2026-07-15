@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_daily_sales
+    description: "Daily order counts and revenue aggregated from silver orders."
+    columns:
+      - name: order_date
+        tests:
+          - unique
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null
